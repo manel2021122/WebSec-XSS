@@ -28,11 +28,6 @@
     state: present
   loop:
     - "10.20.10.10 www.seed-server.com"
-    - "10.20.10.10 www.example32a.com"
-    - "10.20.10.10 www.example32b.com"
-    - "10.20.10.10 www.example32c.com"
-    - "10.20.10.10 www.example60.com"
-    - "10.20.10.10 www.example70.com"
 
 - name: Create XSS lab directory
   file:
