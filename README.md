@@ -29,7 +29,7 @@ variables:
 - `task4_flag`
 - `task5_flag`
 - `task6_flag`
-- `task7_flag`
+
 
 CyberRangeCZ generates a different value for each sandbox and stores the
 answers for that sandbox. Therefore, a pool of 30 sandboxes gives each of
