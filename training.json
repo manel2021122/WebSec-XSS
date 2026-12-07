@@ -250,68 +250,71 @@
       "commands_required": false
     },
     {
-      "level_type": "TRAINING_LEVEL",
-      "estimated_duration": 2,
-      "minimal_possible_solve_time": null,
-      "answer_variable_name": null,
-      "solution_penalized": false,
-      "hints": [],
-      "incorrect_answer_limit": 10,
-      "attachments": [],
-      "variant_answers": false,
-      "reference_solution": [],
-      "mitre_techniques": [],
-      "expected_commands": [],
-      "commands_required": false,
-      "title": "Task 6.1 — What does CSP protect?",
-      "order": 8,
-      "max_score": 0.5,
-      "answer": "B",
-      "content": "## Part 1 — Understand the purpose of CSP\n\nContent Security Policy (CSP) is a browser security mechanism. A website sends a policy in an HTTP response header to tell the browser which sources of content are trusted. The `script-src` directive controls which JavaScript sources may execute.\n\n**Question 1 — What is the primary purpose of Content Security Policy?**\n\nA. Encrypt communication between the browser and the server.\n\nB. Control which resources the browser is allowed to load and execute.\n\nC. Prevent users from accessing external websites.\n\nD. Automatically remove malicious JavaScript from the server.\n\n**Submit the letter of the correct answer (A, B, C, or D).**",
-      "solution": "Correct answer: B. CSP lets a site restrict the sources from which the browser may load resources and execute scripts. It does not encrypt traffic or remove malicious code from the server."
-    },
+  "title": "Task 6.1 — What does CSP protect?",
+  "level_type": "ASSESSMENT_LEVEL",
+  "order": 8,
+  "estimated_duration": 2,
+  "max_score": 0.5,
+  "questions": [
     {
-      "level_type": "TRAINING_LEVEL",
-      "estimated_duration": 2,
-      "minimal_possible_solve_time": null,
-      "answer_variable_name": null,
-      "solution_penalized": false,
-      "hints": [],
-      "incorrect_answer_limit": 10,
-      "attachments": [],
-      "variant_answers": false,
-      "reference_solution": [],
-      "mitre_techniques": [],
-      "expected_commands": [],
-      "commands_required": false,
-      "title": "Task 6.2 — Understand CSP nonces",
-      "order": 9,
-      "max_score": 0.75,
-      "answer": "C",
-      "content": "## Part 2 — Understand nonce-based script authorization\n\nA CSP policy can authorize a particular inline script by using a nonce. The nonce in the script element must match the nonce allowed by the policy. A nonce should be unpredictable and newly generated for each response.\n\nThe website sends this directive:\n\n```http\nContent-Security-Policy: script-src 'self' 'nonce-abc123'\n```\n\nAn inline script contains:\n\n```html\n<script nonce=\"xyz789\">\n```\n\n**Question 2 — What should the browser do with this inline script?**\n\nA. Execute it because all inline scripts are allowed.\n\nB. Execute it because every nonce is valid.\n\nC. Block it because its nonce does not match the policy.\n\nD. Execute it only if JavaScript is enabled.\n\n**Submit the letter of the correct answer (A, B, C, or D).**",
-      "solution": "Correct answer: C. The policy authorizes the nonce `abc123`, while the script carries `xyz789`. Since they do not match, the inline script is not authorized by this nonce source."
-    },
+      "question_type": "MCQ",
+      "text": "What is the primary purpose of Content Security Policy?",
+      "points": 0.5,
+      "penalty": 0,
+      "answer_required": true,
+      "choices": [
+        { "text": "Encrypt communication between the browser and the server.", "correct": false, "order": 0 },
+        { "text": "Control which resources the browser is allowed to load and execute.", "correct": true, "order": 1 },
+        { "text": "Prevent users from accessing external websites.", "correct": false, "order": 2 },
+        { "text": "Automatically remove malicious JavaScript from the server.", "correct": false, "order": 3 }
+      ]
+    }
+  ]
+},
+{
+  "title": "Task 6.2 — Understand CSP nonces",
+  "level_type": "ASSESSMENT_LEVEL",
+  "order": 9,
+  "estimated_duration": 2,
+  "max_score": 0.75,
+  "questions": [
     {
-      "level_type": "TRAINING_LEVEL",
-      "estimated_duration": 2,
-      "minimal_possible_solve_time": null,
-      "answer_variable_name": null,
-      "solution_penalized": false,
-      "hints": [],
-      "incorrect_answer_limit": 10,
-      "attachments": [],
-      "variant_answers": false,
-      "reference_solution": [],
-      "mitre_techniques": [],
-      "expected_commands": [],
-      "commands_required": false,
-      "title": "Task 6.3 — Identify trusted script sources",
-      "order": 10,
-      "max_score": 0.75,
-      "answer": "A",
-      "content": "## Part 3 — Identify authorized script origins\n\nThe `script-src` directive can also list trusted origins. The keyword `'self'` represents the same origin as the protected document. A listed external origin is trusted to provide scripts that the browser may execute in the page's context.\n\nThe website defines:\n\n```http\nContent-Security-Policy: script-src 'self' https://trusted.example.com\n```\n\n**Question 3 — Which external script URL is explicitly authorized by this directive?**\n\nA. `https://trusted.example.com/app.js`\n\nB. `https://unknown.example.net/app.js`\n\nC. `http://malicious.example.org/app.js`\n\nD. `https://another-site.example/app.js`\n\n**Submit the letter of the correct answer (A, B, C, or D).**",
-      "solution": "Correct answer: A. The exact origin `https://trusted.example.com` is listed in `script-src`. The other external origins are not included."
-    },
+      "question_type": "MCQ",
+      "text": "A CSP policy allows 'nonce-abc123'. An inline script has nonce=\"xyz789\". What should the browser do?",
+      "points": 0.75,
+      "penalty": 0,
+      "answer_required": true,
+      "choices": [
+        { "text": "Execute it because all inline scripts are allowed.", "correct": false, "order": 0 },
+        { "text": "Execute it because every nonce is valid.", "correct": false, "order": 1 },
+        { "text": "Block it because its nonce does not match the policy.", "correct": true, "order": 2 },
+        { "text": "Execute it only if JavaScript is enabled.", "correct": false, "order": 3 }
+      ]
+    }
+  ]
+},
+{
+  "title": "Task 6.3 — Identify trusted script sources",
+  "level_type": "ASSESSMENT_LEVEL",
+  "order": 10,
+  "estimated_duration": 2,
+  "max_score": 0.75,
+  "questions": [
+    {
+      "question_type": "MCQ",
+      "text": "CSP: script-src 'self' https://trusted.example.com. Which external script is authorized?",
+      "points": 0.75,
+      "penalty": 0,
+      "answer_required": true,
+      "choices": [
+        { "text": "https://trusted.example.com/app.js", "correct": true, "order": 0 },
+        { "text": "https://unknown.example.net/app.js", "correct": false, "order": 1 },
+        { "text": "http://malicious.example.org/app.js", "correct": false, "order": 2 },
+        { "text": "https://another-site.example/app.js", "correct": false, "order": 3 }
+      ]
+    }
+  ]
+},
     {
       "title": "Final Review",
       "level_type": "INFO_LEVEL",
