@@ -13,7 +13,7 @@ try {
         $samy = lab_user_guid($pdo, 'samy');
         if (!$alice || !$samy) throw new RuntimeException('Lab users not found');
         $flags = lab_flags();
-        if (lab_profile_contains($pdo, $samy, ['LAB1_XSS_EXECUTED'])) $out['flags']['task1'] = $flags['task1'];
+        if (lab_profile_contains($pdo, $samy, ['<script', 'LAB1_XSS_EXECUTED', '</script>'])) $out['flags']['task1'] = $flags['task1'];
         // Harmless synthetic marker only. This does not read, validate, or transmit browser cookies.
         // Task 2: profile must reference the listener URL with a cookie expression
         // Task 2: Samy's profile must contain an <img> pointing at the listener on port 5555
