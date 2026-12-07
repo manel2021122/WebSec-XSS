@@ -144,7 +144,7 @@
         },
         {
           "title": "Check the result",
-          "content": "After Alice views Samy's profile, open Alice's Friends page. If Samy is not listed, check the Network tab for the forged request — a `403` means the token or session is wrong."
+          "content": "After Alice views Samy's profile, open Alice's Friends page. If Samy is not listed, check the Network tab for the forged request — a `403` means the token or session is wrong.",
           "hint_penalty": 1,
           "order": 3
         }
