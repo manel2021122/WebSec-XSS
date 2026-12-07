@@ -19,7 +19,7 @@ try {
         // Task 2: Samy's profile must contain an <img> pointing at the listener on port 5555
         // and must reference document.cookie (cookie exfiltration).
         if (lab_profile_contains($pdo, $samy, ['<img', ':5555/?c=', 'document.cookie']))
-            $out['flags']['task2'] = $flags['task2'];
+            lab_issue_cookie(2, $flags['task2']);
         if (lab_is_friend($pdo, $alice, $samy)) $out['flags']['task4'] = $flags['task4'];
         // Task 4: Alice's profile must contain the marker, AND Samy's profile must
         // contain the profile-edit forging script that produced it.
