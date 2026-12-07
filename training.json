@@ -47,14 +47,20 @@
         {
           "title": "Find the injection point",
           "content": "Look for the profile field that accepts HTML when Text/HTML mode is selected (About Me / description)."
+          "hint_penalty": 0.25,
+          "order": 0
         },
         {
           "title": "Think about the victim",
           "content": "Your JavaScript must execute in Alice's browser, not just while editing Samy's profile."
+          "hint_penalty": 0.5,
+          "order": 1
         },
         {
           "title": "Marker",
           "content": "The checker looks for the exact literal string `LAB1_XSS_EXECUTED` in Samy's stored profile."
+          "hint_penalty": 1,
+          "order": 2
         }
       ],
       "incorrect_answer_limit": 10,
@@ -81,18 +87,20 @@
         {
           "title": "Listener location",
           "content": "The listener runs on the **attacker** VM, not on the web server. Think about which netcat options let it stay listening after a connection."
+          "hint_penalty": 0.25,
+          "order": 0
         },
         {
           "title": "Attacker IP",
           "content": "The victim's browser must be able to reach your listener. Find the attacker VM's IP address on the interface that can reach the web server."
+          "hint_penalty": 0.5,
+          "order": 1
         },
         {
           "title": "Exfiltration technique",
           "content": "An image tag can trigger a cross-origin GET request without needing CORS. The browser fetches the URL when the profile is rendered — you need to build the URL at view time, not at save time."
-        },
-        {
-          "title": "What to submit",
-          "content": "The value to submit is the cookie string printed by your listener (the part after `/?c=` in the request line)."
+          "hint_penalty": 1,
+          "order": 2
         }
       ],
       "incorrect_answer_limit": 10,
@@ -119,18 +127,26 @@
         {
           "title": "Observe first",
           "content": "Perform a legitimate friend-add while the Network panel is open. Note the full URL, especially the parameter that identifies the target user."
+          "hint_penalty": 0.25,
+          "order": 0
         },
         {
           "title": "Target GUID",
           "content": "The target's GUID is the number after `friend=` in the captured request. It varies per sandbox — always read it from your own capture."
+          "hint_penalty": 0.5,
+          "order": 1
         },
         {
           "title": "Tokens",
           "content": "The captured request carries Elgg's timestamp and token parameters. They are also exposed to page scripts, so the payload can read the current viewer's values at view time instead of hard-coding them."
+          "hint_penalty": 1,
+          "order": 2
         },
         {
           "title": "Check the result",
           "content": "After Alice views Samy's profile, open Alice's Friends page. If Samy is not listed, check the Network tab for the forged request — a `403` means the token or session is wrong."
+          "hint_penalty": 1,
+          "order": 3
         }
       ],
       "incorrect_answer_limit": 10,
@@ -157,18 +173,26 @@
         {
           "title": "Compare requests",
           "content": "Capture a normal profile update as Alice before constructing the malicious request. Note every form field the body contains and the access-level entries."
+          "hint_penalty": 0.25,
+          "order": 0
         },
         {
           "title": "Target GUID",
           "content": "The forged request must target Alice's account, not Samy's. Read the `guid` field from the captured profile-edit POST."
+          "hint_penalty": 0.5,
+          "order": 1
         },
         {
           "title": "Tokens",
           "content": "The captured POST carries Elgg's timestamp and token. The payload can read the current viewer's values at view time rather than hard-coding them."
+          "hint_penalty": 1,
+          "order": 2
         },
         {
           "title": "Marker and access level",
           "content": "The description must contain `LAB5_PROFILE_UPDATED`, and the matching access-level entry should be public so the checker can see the marker."
+          "hint_penalty": 1,
+          "order": 3
         }
       ],
       "incorrect_answer_limit": 10,
@@ -195,18 +219,26 @@
         {
           "title": "Self-copy",
           "content": "The DOM approach retrieves the contents of the script element and reconstructs the surrounding tags. No external file is needed — the worm carries its own code."
+          "hint_penalty": 0.25,
+          "order": 0
         },
         {
           "title": "Target GUID",
           "content": "The target must be the current viewer, not a fixed user. Think about which Elgg object exposes the logged-in user's identity to page scripts."
+          "hint_penalty": 0.25,
+          "order": 1
         },
         {
           "title": "Marker",
           "content": "The propagated code must contain `LAB6_XSS_WORM` on every infected profile."
+          "hint_penalty": 0.5,
+          "order": 2
         },
         {
           "title": "Verify propagation",
           "content": "After Alice views Samy's profile, check Alice's profile source for the marker. Then log in as a different user, view Alice's profile, and check that user's profile too — that proves the worm spread."
+          "hint_penalty": 0.5,
+          "order": 3
         }
       ],
       "incorrect_answer_limit": 10,
