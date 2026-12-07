@@ -181,4 +181,20 @@ function lab_csp_fetch_policies($vhost)
     return $policies;
 }
 
+/* Plant a lab flag in the victim's browser as a readable cookie.
+   httponly is false on purpose: the point of the cookie-theft task is that
+   injected JavaScript can read it via document.cookie and exfiltrate it.
+   Called only inside an Alice-session branch, so the value lands exclusively
+   in the victim's cookie jar — never in the student's own browser. */
+function lab_issue_cookie($task, $value)
+{
+    $name = 'xss_task' . (int) $task;
+    setcookie($name, (string) $value, [
+        'expires'  => 0,
+        'path'     => '/',
+        'secure'   => false,
+        'httponly' => false,
+        'samesite' => 'Lax',
+    ]);
+}
 
