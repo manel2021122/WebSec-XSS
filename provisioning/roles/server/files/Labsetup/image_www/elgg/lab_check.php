@@ -21,8 +21,28 @@ try {
         if (lab_profile_contains($pdo, $samy, ['<img', ':5555/?c=', 'document.cookie']))
             $out['flags']['task2'] = $flags['task2'];
         if (lab_is_friend($pdo, $alice, $samy)) $out['flags']['task4'] = $flags['task4'];
-        if (lab_profile_contains($pdo, $alice, ['LAB5_PROFILE_UPDATED'])) $out['flags']['task5'] = $flags['task5'];
-        if (lab_profile_contains($pdo, $alice, ['<script', 'LAB6_XSS_WORM'])) $out['flags']['task6'] = $flags['task6'];
+        // Task 4: Alice's profile must contain the marker, AND Samy's profile must
+        // contain the profile-edit forging script that produced it.
+        if (lab_profile_contains($pdo, $alice, ['LAB5_PROFILE_UPDATED'])
+            && lab_profile_contains($pdo, $samy, [
+                '<script',
+                'action/profile/edit',
+                'LAB5_PROFILE_UPDATED',
+                '</script>'
+            ])) {
+            $out['flags']['task5'] = $flags['task5'];
+        }
+        // Stricter Task 5 check
+        if (lab_profile_contains($pdo, $alice, [
+            '<script', 
+            'id="worm"', // or id='worm'
+            'document.getElementById', 
+            'innerHTML',
+            'LAB6_XSS_WORM',
+            '</script>'
+        ])) {
+            $out['flags']['task6'] = $flags['task6'];
+        }
     }
 } catch (Throwable $e) {
     error_log('XSS lab_check error: ' . $e->getMessage());
